@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>URL Shortener</title>
+</head>
+<body style="font-family: Arial; max-width: 500px; margin: 50px auto;">
+  <h2>Simple URL Shortener</h2>
+  <input id="urlInput" type="text" placeholder="https://example.com" style="width: 70%; padding: 8px;" />
+  <button onclick="shortenUrl()" style="padding: 8px 14px;">Shorten</button>
+  <p id="result"></p>
+
+  <script>
+    async function shortenUrl() {
+      const longUrl = document.getElementById('urlInput').value;
+      const resultEl = document.getElementById('result');
+
+      const response = await fetch('/api/shorten', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ longUrl })
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        resultEl.innerHTML = `Short URL: <a href="${data.shortUrl}" target="_blank">${data.shortUrl}</a>`;
+      } else {
+        resultEl.textContent = data.error;
+      }
+    }
+  </script>
+</body>
+</html>
